@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: ankane/pgvector:latest
+    container_name: story_weaver_db
+    environment:
+      POSTGRES_USER: storyweaver
+      POSTGRES_PASSWORD: storyweaver_password
+      POSTGRES_DB: storyweaver
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U storyweaver"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - story_network
+
+  # 可選：pgAdmin 管理界面
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: story_weaver_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@storyweaver.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - story_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  story_network:
+    driver: bridge

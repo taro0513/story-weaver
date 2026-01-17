@@ -1,0 +1,29 @@
+{
+  "storylines": [
+    {
+      "id": "main",
+      "name": "主線劇情",
+      "color": "#58a6ff",
+      "events": []
+    },
+    {
+      "id": "side1",
+      "name": "支線:北方戰爭",
+      "color": "#f85149",
+      "events": []
+    },
+    {
+      "id": "side2",
+      "name": "支線:商會陰謀",
+      "color": "#3fb950",
+      "events": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "C1",
+      "from": "E001",
+      "to": "EVT_002"
+    }
+  ]
+}

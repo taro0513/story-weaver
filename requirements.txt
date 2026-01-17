@@ -1,0 +1,30 @@
+# Minecraft 世界觀故事管理系統 - 依賴套件
+
+# 核心功能(必需)
+# Python 3.8+ 內建模組已足夠
+
+# Web 服務器 - Flask 版本(舊版)
+Flask
+flask-cors
+requests
+
+# Web 服務器 - FastAPI 版本(新版,推薦)
+fastapi
+uvicorn[standard]
+httpx
+pydantic
+pydantic-settings
+python-multipart
+
+# Database
+sqlalchemy
+psycopg2-binary
+
+# YAML support
+pyyaml
+
+# 自動化功能(可選 - 需要呼叫 Claude API)
+anthropic
+
+# 建議安裝的輔助套件
+colorama
